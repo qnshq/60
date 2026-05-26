@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб. 6 — Главная</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="text/javascript">
+    function colors() {
+      var color = document.getElementsByName('D1')[0];
+      document.body.style.backgroundColor = color.value;
+      var opt = document.getElementsByTagName('option');
+      var text = opt[color.selectedIndex].innerHTML;
+      var h2 = document.getElementsByTagName('h3')[0];
+      h2.innerHTML = 'Текущий цвет - ' + text;
+    }
+  </script>
+  <script type="text/javascript">
+    function register() {
+      var modal = document.getElementById('modal');
+      modal.style.display = 'block';
+    }
+    function post() {
+      var modal = document.getElementById('modal');
+      modal.style.display = 'none';
+    }
+  </script>
+</head>
+<body style="background-color: #FFAAA4;">
+  <div id="modal">
+    <form action="" method="get" name="form1">
+      <table border="0" width="100%">
+        <tr>
+          <td>Логин</td>
+          <td><input name="T1" type="text"></td>
+        </tr>
+        <tr>
+          <td>Пароль</td>
+          <td><input name="T1" type="text"></td>
+        </tr>
+        <tr>
+          <td>e-mail</td>
+          <td><input name="T1" type="text"></td>
+        </tr>
+        <tr>
+          <td colspan="2"><input name="" type="button" class="button" onclick="post()" value="Записать"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+
+  <header>
+    <form class="login-form" action="" method="get">
+      <label>Логин <input type="text" name="login"></label>
+      <label>Пароль <input type="password" name="pass"></label>
+      <input type="submit" value="Войти">
+    </form>
+    <input name="" type="button" class="button" value="Регистрация" onclick="register()">
+    <div class="nav-panel">
+      <a href="index.html">Главная</a>
+      <a href="dom.html">DOM и форматирование</a>
+      <a href="spoiler.html">Спойлер</a>
+      <a href="table.html">Таблица</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Лабораторная работа № 6</h1>
+    <p><small>Выполнил: Золотарев Александр Евгеньевич, группа ИВТ-25</small></p>
+    <h3>Текущий цвет - красный</h3>
+    <p>Выберите цвет фона страницы (список справа).</p>
+    <select name="D1" style="float: right;" onchange="colors()">
+      <option value="#FFAAA4" selected>красный</option>
+      <option value="#82FFA2">зеленый</option>
+      <option value="#91C8FF">голубой</option>
+      <option value="#FFFFBB">желтый</option>
+    </select>
+    <div style="clear: both;"></div>
+  </main>
+</body>
+</html>

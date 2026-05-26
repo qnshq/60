@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб. 6 — DOM и форматирование</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="text/javascript">
+    function format() {
+      var opt = document.getElementsByName('R1');
+      var key;
+      for (var i = 0; i < opt.length; i++) {
+        if (opt[i].checked) {
+          key = i;
+          break;
+        }
+      }
+      switch (key) {
+        case 0:
+          var p = document.getElementsByTagName('p');
+          for (var i = 0; i < p.length; i++) {
+            if (i % 2 === 0) {
+              p[i].className = 'color';
+            }
+          }
+          break;
+        case 1:
+          var ul = document.getElementsByTagName('ul');
+          for (var i = 0; i < ul.length; i++) {
+            ul[i].children[0].style.fontSize = '28px';
+          }
+          break;
+        case 2:
+          var ul = document.getElementsByTagName('ul');
+          for (var i = 0; i < ul.length; i++) {
+            var li = ul[i].getElementsByTagName('li');
+            for (var j = 0; j < li.length; j++) {
+              if (j % 2 === 0) {
+                li[j].style.cssText = 'border: solid 1px red';
+              }
+            }
+          }
+          break;
+        case 3:
+          var span = document.getElementsByTagName('span');
+          var text = prompt('Введите текст: ');
+          for (var i = 0; i < span.length; i++) {
+            span[i].innerHTML = text;
+            span[i].style.color = 'blue';
+          }
+          break;
+      }
+    }
+  </script>
+  <script>
+    function append() {
+      /* Индекс 3: на странице четыре списка ul (нумерация с 0); берётся последний — четвёртый список. */
+      var ul = document.getElementsByTagName('ul')[3];
+      var text = prompt('Введите текст: ');
+      if (text !== '' && text !== null) {
+        var li = document.createElement('li');
+        li.innerHTML = text;
+        ul.appendChild(li);
+      }
+    }
+  </script>
+  <script type="text/javascript">
+    function register() {
+      document.getElementById('modal').style.display = 'block';
+    }
+    function post() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</head>
+<body>
+  <div id="modal">
+    <form action="" method="get" name="form1">
+      <table border="0" width="100%">
+        <tr>
+          <td>Логин</td>
+          <td><input name="T1" type="text"></td>
+        </tr>
+        <tr>
+          <td>Пароль</td>
+          <td><input name="T1" type="text"></td>
+        </tr>
+        <tr>
+          <td>e-mail</td>
+          <td><input name="T1" type="text"></td>
+        </tr>
+        <tr>
+          <td colspan="2"><input name="" type="button" class="button" onclick="post()" value="Записать"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+
+  <header>
+    <form class="login-form" action="" method="get">
+      <label>Логин <input type="text" name="login"></label>
+      <label>Пароль <input type="password" name="pass"></label>
+      <input type="submit" value="Войти">
+    </form>
+    <input name="" type="button" class="button" value="Регистрация" onclick="register()">
+    <div class="nav-panel">
+      <a href="index.html">Главная</a>
+      <a href="dom.html">DOM и форматирование</a>
+      <a href="spoiler.html">Спойлер</a>
+      <a href="table.html">Таблица</a>
+    </div>
+  </header>
+
+  <main>
+    <p><small>Выполнил: Золотарев Александр Евгеньевич, группа ИВТ-25</small></p>
+    <p>
+      В 1992 году компания Nombas (впоследствии приобретённая Openwave (англ.)) начала разработку встраиваемого скриптового языка Cmm (Симинус-минус), который, по замыслу разработчиков, должен был стать достаточно мощным, чтобы заменить макросы, сохраняя при этом схожесть с Си, чтобы разработчикам не составляло труда изучить его. Главным отличием от Си была работа с памятью.
+    </p>
+    <p>
+      В новом языке всё управление памятью осуществлялось автоматически: не было необходимости создавать буферы, объявлять переменные, осуществлять преобразование типов. В остальном языки сильно походили друг на друга: в частности, Cmm поддерживал стандартные функции и операторы Си. Cmm был переименован в ScriptEase, поскольку исходное название звучало слишком негативно, а упоминание в нём Си «отпугивало» людей.
+    </p>
+    <p>
+      Поскольку требования были размыты, Айка перевели в группу, ответственную за серверные продукты, где он проработал месяц, занимаясь улучшением протокола HTTP. В мае разработчик был переброшен обратно, в команду, занимающуюся клиентской частью (браузером), где он немедленно начал разрабатывать концепцию нового языка программирования. Менеджмент разработки браузера, включая Тома Пакина (Tom Paquin), Михаэля Тоя (англ.), Рика Шелла (Rick Schell), был убеждён, что Netscape должен поддерживать язык программирования, встраиваемый в <span>HTML</span>-код страницы.
+    </p>
+    <p>
+      Несмотря на схожий с Си синтаксис, JavaScript по сравнению с языком Си имеет коренные отличия:
+    </p>
+    <ul>
+      <li>объекты, с возможностью интроспекции;</li>
+      <li>функции как объекты первого класса;</li>
+      <li>автоматическое приведение типов;</li>
+      <li>автоматическая сборка мусора;</li>
+      <li>анонимные функции.</li>
+    </ul>
+    <p>
+      Объектная модель документа — интерфейс программирования приложений для <span>HTML</span> и XML-документов. Согласно DOM, документ (например, веб-страница) может быть представлен в виде дерева объектов, обладающих рядом свойств, которые позволяют производить с ним различные манипуляции:
+    </p>
+    <ul>
+      <li>генерация и добавление узлов,</li>
+      <li>получение узлов,</li>
+      <li>изменение узлов,</li>
+      <li>изменение связей между узлами,</li>
+      <li>удаление узлов.</li>
+    </ul>
+    <ul>
+      <li>дополнительный список (пример для нумерации ul на странице);</li>
+      <li>второй пункт;</li>
+    </ul>
+    <ul>
+      <li>последний список на странице — сюда по кнопке добавляются новые пункты (ul с индексом 3);</li>
+    </ul>
+
+    <p>
+      <input type="radio" name="R1" value="V1" checked>1-я задача<br>
+      <input type="radio" name="R1" value="V2">2-я задача<br>
+      <input type="radio" name="R1" value="V3">3-я задача<br>
+      <input type="radio" name="R1" value="V4">4-я задача<br>
+      <input type="button" name="b1" value="Выполнить" onclick="format()"><br>
+      <input type="button" value="Добавить пункт в последний список (ul[3])" onclick="append()">
+    </p>
+  </main>
+</body>
+</html>

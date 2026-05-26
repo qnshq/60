@@ -1,0 +1,94 @@
+/* Общие стили сайта */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  color: #222;
+}
+header {
+  background: #2c5282;
+  color: #fff;
+  padding: 12px 20px;
+}
+header a {
+  color: #bee3f8;
+  text-decoration: none;
+  margin-right: 12px;
+}
+header a:hover {
+  text-decoration: underline;
+}
+.nav-panel {
+  margin-top: 10px;
+}
+.login-form {
+  margin-bottom: 8px;
+}
+.login-form label {
+  margin-right: 6px;
+}
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 120px;
+  margin-right: 10px;
+}
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Задача 2: класс для серых абзацев */
+.color {
+  background-color: gray;
+}
+
+/* Задача 4: спойлер */
+#wrapper {
+  margin: 0 auto;
+}
+#spoyler {
+  font: 10px Verdana, Geneva, sans-serif;
+  background: #999;
+  padding: 5px;
+  border: 1px solid #000;
+  margin-left: 20px;
+  display: none;
+}
+#wrapper input {
+  font-size: 9px;
+  height: 15px;
+  width: 15px;
+  padding: 0;
+}
+
+/* Задача 6: модальное окно */
+#modal {
+  background-color: rgba(255, 120, 120, 0.5);
+  height: 100%;
+  width: 100%;
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: none;
+  z-index: 1000;
+}
+#modal form {
+  margin: 80px auto 0;
+  padding: 10px;
+  width: 280px;
+  background: #609;
+  text-align: center;
+  color: #fff;
+}
+#modal form td {
+  color: #fff;
+}
+.button {
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
